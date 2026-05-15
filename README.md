@@ -27,12 +27,10 @@ airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck
 .
 ├── notebooks/
 │   └── cifar10_resnet50_transfer_learning.ipynb   # Main notebook (9 sections)
-├── report/
-│   ├── cifar10_presentation.pptx   # Project slides (8 slides)
-│   └── cifar10_project_report.pdf  # PDF report (notebook exported to PDF)
+├── report/                                         # Folder for generated outputs (not tracked in git)
 ├── data/
 │   └── demo/          # 10 real-world images for Section 9 demo (one per class)
-├── models/            # Saved model weights (excluded from git - too large)
+├── models/            # Saved model weights (not tracked in git - too large)
 ├── requirements.txt   # Python dependencies
 ├── .gitignore
 └── README.md
@@ -88,14 +86,14 @@ Section 9 (demo) can be run standalone after the model is saved - it loads `mode
 
 - **Best classes**: automobile F1 0.82, ship F1 0.80, frog F1 0.75
 - **Hardest classes**: cat F1 0.51, dog F1 0.60
-- **Main confusions**: cat/dog both predicted as deer on grass backgrounds, airplane/ship (open horizon)
+- **Main confusions**: cat and dog both predicted as deer on grass backgrounds; airplane confused with ship (open horizon)
 - **Overfitting**: visible from epoch 2 of Phase 2 (val loss rises, train loss keeps falling)
 - **Demo**: 8/10 correct on real-world images (cat and dog both misclassified as deer)
 
 ## Notes
 
-- Model weights (`*.keras`) are excluded from git - file is ~100 MB
-- HTML and PDF exports are excluded from git - generated files
+- Model weights (`*.keras`) are not tracked in git - file is ~100 MB
+- HTML and PDF exports are not tracked in git - generated files
 - Virtual environments are local (not on NAS)
 - Project files are on NAS (shared between Windows and Mac)
 
