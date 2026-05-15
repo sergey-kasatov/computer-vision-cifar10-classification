@@ -1,0 +1,85 @@
+# Virtual environments (local, not on NAS)
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Model weights and checkpoints
+*.h5
+*.pkl
+*.pth
+*.keras
+models/checkpoints/
+
+# TensorFlow
+.tensorflow/
+*.pb
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Environment variables
+.env
+.env.local
+
+# Course documents (not relevant for portfolio)
+Computer_Vision_Project_Description.pdf
+Computer_Vision_Project_Evaluation.pdf
+
+# Generated export files (HTML and PDF are derived from the notebook)
+notebooks/*.html
+notebooks/*.pdf
+report/*.pdf
+report/*.pptx
+
+# Helper scripts (not part of portfolio)
+scripts/
+
+# Screenshots and personal images
+Screenshot*.png
+*.screenshot.png
+
+# Local machine setup files (contain personal paths)
+setup_mac.md
+setup_windows.md
