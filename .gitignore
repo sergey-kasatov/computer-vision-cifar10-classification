@@ -64,17 +64,46 @@ Thumbs.db
 .env.local
 
 # Course documents (not relevant for portfolio)
-Computer_Vision_Project_Description.pdf
-Computer_Vision_Project_Evaluation.pdf
+Project_info/
 
-# Generated export files (HTML and PDF are derived from the notebook)
+# Original combined notebook (replaced by 01, 02, 03)
+notebooks/cifar10_resnet50_transfer_learning.ipynb
+notebooks/cifar10_resnet50_transfer_learning.ipynb.bak
+
+# All notebook backup files
+notebooks/*.bak
+notebooks/*.bak*
+
+# Generated export files (HTML and PDF are derived from notebooks)
 notebooks/*.html
 notebooks/*.pdf
-report/*.pdf
-report/*.pptx
+presentations/*.pdf
+presentations/*.pptx
 
-# Helper scripts (not part of portfolio)
+# Generated presentation exports (source files stay in git)
+presentations/*.pdf
+presentations/*.html
+
+# Helper and patch scripts (internal dev tools)
 scripts/
+patch_notebooks.py
+patch_dynamic_obs.py
+patch_dynamic_numbers.py
+patch_demo_obs.py
+patch_add_10k_tests.py
+patch_final_comparison.py
+patch_*.py
+
+# Outdated GPU requirements (replaced by requirements.txt)
+requirements_gpu.txt
+
+# NAS filesystem artifacts
+.smb*
+.smbdelete*
+
+# CIFAR-10 raw dataset (downloaded automatically by Keras on first run)
+data/cifar-10-batches-py/
+data/*.tar.gz
 
 # Screenshots and personal images
 Screenshot*.png
