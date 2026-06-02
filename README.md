@@ -173,4 +173,4 @@ The checkpoint system saves models and histories after every training phase. If 
 - Project files are on NAS (shared between Windows and Mac)
 - HTML exports of notebooks are in `notebooks/` folder
 
-**Author**: Sergey Kasatov | **Date**: June 2026
+**Author**: Sergey Kasatov | **Date**: May 2026
