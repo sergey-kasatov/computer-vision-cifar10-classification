@@ -137,8 +137,8 @@ python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU')
 ### Windows — CPU
 
 ```bash
-python -m venv D:\-PROJECTS\venvs\cv_cifar10_win_venv
-D:\-PROJECTS\venvs\cv_cifar10_win_venv\Scripts\activate
+python -m venv C:\venvs\cv_cifar10_win_venv
+C:\venvs\cv_cifar10_win_venv\Scripts\activate
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
@@ -146,8 +146,8 @@ pip install -r requirements.txt
 ### Mac
 
 ```bash
-python3 -m venv /Users/kasser/venvs/cv_cifar10_mac_venv
-source /Users/kasser/venvs/cv_cifar10_mac_venv/bin/activate
+python3 -m venv ~/venvs/cv_cifar10_mac_venv
+source ~/venvs/cv_cifar10_mac_venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
@@ -155,7 +155,7 @@ pip install -r requirements.txt
 ## Running the Notebooks
 
 1. Activate your local virtual environment
-2. Navigate to the NAS project folder: `cd /mnt/n/-LEARNING/--Portfolio/computer-vision-cifar10-classification`
+2. Navigate to the project folder: `cd /path/to/project`
 3. Start Jupyter: `jupyter lab`
 4. Run notebooks in order: `01` → `02` → `03`
 
