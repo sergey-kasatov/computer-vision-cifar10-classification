@@ -22,20 +22,20 @@ airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck
 
 ## Results Preview
 
-### All Models — Accuracy & Training Time
+### All Models - Accuracy & Training Time
 ![All models comparison](assets/05_all_models_comparison.png)
 
 ### Individual Improvement Tests
 ![Individual tests 10K](assets/03_individual_tests_10k.png)
 ![Individual tests 50K](assets/04_individual_tests_50k.png)
 
-### Grad-CAM — What Does the Model See?
+### Grad-CAM - What Does the Model See?
 ![Grad-CAM Best 50K](assets/06_gradcam_best50k.png)
 
-### Confusion Matrix — Best 50K Model
+### Confusion Matrix - Best 50K Model
 ![Confusion matrix](assets/02_confusion_matrix_50k.png)
 
-### Training History — Baseline 10K
+### Training History - Baseline 10K
 ![Training history](assets/01_training_history_10k.png)
 
 ## Project Structure
@@ -70,10 +70,10 @@ Trains ResNet50 on 10,000 CIFAR-10 images using two-phase transfer learning.
 | 3 | Load and explore CIFAR-10 dataset |
 | 4 | Preprocessing (ResNet50 preprocess_input) |
 | 5 | Model architecture (ResNet50 base + custom head) |
-| 6 | Phase 1 — head training, base frozen |
-| 7 | Phase 2 — fine-tuning, full model |
+| 6 | Phase 1 - head training, base frozen |
+| 7 | Phase 2 - fine-tuning, full model |
 | 8 | Evaluation (confusion matrix, classification report) |
-| 9 | Demo — predictions on 10 real-world images |
+| 9 | Demo - predictions on 10 real-world images |
 
 ### 02_experiments.ipynb
 
@@ -92,29 +92,29 @@ Systematic improvement experiments. Requires notebooks 01 and 02.
 
 | Section | Contents |
 |---------|----------|
-| 14 | Improved model (Aug + LR Scheduler + Partial Unfreeze) — combined and individual tests |
+| 14 | Improved model (Aug + LR Scheduler + Partial Unfreeze) - combined and individual tests |
 | 15 | Final demo: all 4 models on same 10 real-world images + Grad-CAM |
-| 16 | Full model comparison — all experiments |
+| 16 | Full model comparison - all experiments |
 
 ## Key Results
 
 | Model | Test Accuracy | vs Baseline 10K |
 |---|---|---|
-| Baseline 10K | 66.0% | — |
+| Baseline 10K | 66.0% | - |
 | Baseline 50K | 76.4% | +10.4 pp |
 | Aug only 10K | 74.9% | +8.9 pp |
 | LR Scheduler only 10K | 70.4% | +4.4 pp |
 | Partial Unfreeze only 10K | 63.1% | -3.0 pp |
 | Best combo 10K (Aug + LRS) | 76.9% | +10.8 pp |
-| Aug only 50K | 80.6% | — |
-| LR Scheduler only 50K | 82.0% | — |
-| Partial Unfreeze only 50K | 68.9% | — |
-| **Best combo 50K (Aug + LRS)** | **82.7%** | — |
+| Aug only 50K | 80.6% | - |
+| LR Scheduler only 50K | 82.0% | - |
+| Partial Unfreeze only 50K | 68.9% | - |
+| **Best combo 50K (Aug + LRS)** | **82.7%** | - |
 
 **Key findings:**
-1. Dataset size is the single most impactful variable — 5x more data = +10.4 pp
+1. Dataset size is the single most impactful variable - 5x more data = +10.4 pp
 2. Augmentation + LR Scheduler together on 10K match the gain from 5x more data (+10.8 pp)
-3. Partial Unfreeze alone hurts performance — too many trainable parameters relative to data size
+3. Partial Unfreeze alone hurts performance - too many trainable parameters relative to data size
 4. LR Scheduler is more effective than Augmentation on 50K; reversed on 10K
 5. Cat remains the hardest class across all models (32×32 resolution limitation)
 
@@ -122,7 +122,7 @@ Systematic improvement experiments. Requires notebooks 01 and 02.
 
 Virtual environments must be created **locally on each machine**, not on the NAS.
 
-### Windows — WSL2 GPU (RTX 3070)
+### Windows - WSL2 GPU (RTX 3070)
 
 See `GPU_SETUP_WSL2.md` for full CUDA/cuDNN setup instructions.
 
@@ -134,7 +134,7 @@ pip install -r requirements.txt
 python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
 ```
 
-### Windows — CPU
+### Windows - CPU
 
 ```bash
 python -m venv C:\venvs\cv_cifar10_win_venv
@@ -159,7 +159,7 @@ pip install -r requirements.txt
 3. Start Jupyter: `jupyter lab`
 4. Run notebooks in order: `01` → `02` → `03`
 
-The checkpoint system saves models and histories after every training phase. If the kernel crashes, re-run from the top — completed phases load from `models/checkpoints/` in seconds.
+The checkpoint system saves models and histories after every training phase. If the kernel crashes, re-run from the top - completed phases load from `models/checkpoints/` in seconds.
 
 **Approximate training times (RTX 3070, WSL2):**
 - Notebook 01: ~3 min

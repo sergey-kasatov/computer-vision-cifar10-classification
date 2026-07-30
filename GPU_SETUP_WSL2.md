@@ -6,9 +6,9 @@
 Windows → NVIDIA Driver (Windows) → WSL2 (Ubuntu) → CUDA Toolkit → TensorFlow
 ```
 
-The GPU driver is installed **on Windows only**. Inside WSL2 — only the CUDA toolkit (no driver needed).
+The GPU driver is installed **on Windows only**. Inside WSL2 - only the CUDA toolkit (no driver needed).
 
-## Step 1 — Update NVIDIA Driver on Windows
+## Step 1 - Update NVIDIA Driver on Windows
 
 Download the latest Game Ready or Studio Driver for RTX 3070:
 https://www.nvidia.com/Download/index.aspx
@@ -21,7 +21,7 @@ nvidia-smi
 ```
 Should show RTX 3070 and driver version.
 
-## Step 2 — Enable WSL2
+## Step 2 - Enable WSL2
 
 In PowerShell (as Administrator):
 ```powershell
@@ -37,17 +37,17 @@ wsl -l -v
 ```
 Should show `VERSION 2`.
 
-## Step 3 — Verify GPU is visible inside WSL2
+## Step 3 - Verify GPU is visible inside WSL2
 
 Open Ubuntu (WSL2) and run:
 ```bash
 nvidia-smi
 ```
-If RTX 3070 is listed — you're good. If not — reinstall the Windows driver.
+If RTX 3070 is listed - you're good. If not - reinstall the Windows driver.
 
 > WSL2 passes the GPU through automatically via the Windows driver. No second driver inside WSL2 is needed.
 
-## Step 4 — Install CUDA Toolkit inside WSL2
+## Step 4 - Install CUDA Toolkit inside WSL2
 
 ```bash
 # Add NVIDIA CUDA repository for Ubuntu 22.04
@@ -73,12 +73,12 @@ nvcc --version
 # Expected: Cuda compilation tools, release 12.3
 ```
 
-## Step 5 — Create venv and install TensorFlow
+## Step 5 - Create venv and install TensorFlow
 
 ```bash
 cd /mnt/n/-LEARNING/--Portfolio/computer-vision-cifar10-classification
 
-# Create venv locally (not on NAS — slow I/O)
+# Create venv locally (not on NAS - slow I/O)
 python3 -m venv ~/venvs/cv-cifar10-wsl
 
 # Activate
@@ -89,9 +89,9 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-> TensorFlow 2.17 automatically detects and uses the GPU — no separate `tensorflow-gpu` package needed.
+> TensorFlow 2.17 automatically detects and uses the GPU - no separate `tensorflow-gpu` package needed.
 
-## Step 6 — Verify TensorFlow sees the GPU
+## Step 6 - Verify TensorFlow sees the GPU
 
 ```bash
 python3 -c "
@@ -108,7 +108,7 @@ GPUs: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
 TF version: 2.17.x
 ```
 
-## Step 7 — Open the project in Jupyter
+## Step 7 - Open the project in Jupyter
 
 Drive `N:` is accessible in WSL2 as `/mnt/n/`:
 ```bash
